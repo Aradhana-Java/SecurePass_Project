@@ -1,0 +1,41 @@
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>SecurePass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+    <div id="copyMsg" class="popup">Copied ✅</div>
+<div class="navbar">
+    <h2>🔐 SecurePass</h2>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+    </div>
+</div>
+<div class="toggle">
+    <button onclick="toggleMode()">🌙/☀️</button>
+</div>
+
+<div class="container">
+    <h2>🔐 SecurePass Generator</h2>
+
+    <div class="result-container">
+        <span id="result">password</span>
+        <button onclick="toggleEye()">👁</button>
+        <button onclick="copyPass()">Copy</button>
+    </div>
+
+    <div id="strength">Strength: Weak</div>
+
+    <input type="number" id="length" value="12"><br><br>
+
+    <button onclick="generate()" class="btn">Generate</button>
+
+    <a href="about.html">About →</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

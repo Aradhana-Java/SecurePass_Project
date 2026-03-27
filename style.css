@@ -1,0 +1,224 @@
+
+
+   /* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Courier New', monospace;
+    color: #00ffcc;
+}
+
+/* ===== LANDING PAGE (OLD CLEAN MATRIX) ===== */
+body.landing {
+    background: black;
+    overflow: hidden;
+}
+
+/* ===== OTHER PAGES (GRID BACKGROUND) ===== */
+body:not(.landing) {
+    background-color: black;
+    background-image: 
+        linear-gradient(#00ffcc22 1px, transparent 1px),
+        linear-gradient(90deg, #00ffcc22 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+/* Boot Screen */
+.boot-container {
+    text-align: center;
+    margin-top: 200px;
+}
+
+.progress-bar {
+    width: 60%;
+    height: 10px;
+    background: #111;
+    margin: 20px auto;
+    border: 1px solid #00ffcc;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #00ffcc;
+    box-shadow: 0 0 10px #00ffcc;
+    transition: width 0.2s;
+}
+
+/* Glow text animation */
+#bootText {
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #00ffcc; }
+    to { text-shadow: 0 0 20px #00ffcc; }
+}
+/* ===== MATRIX CANVAS ===== */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.9);
+    border-bottom: 1px solid #00ffcc;
+    position: sticky;
+    top: 0;
+}
+
+.navbar a {
+    color: #00ffcc;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.navbar a:hover {
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+/* ===== HERO (Landing Page Center Content) ===== */
+.hero {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 40px;
+    text-shadow: 0 0 15px #00ffcc;
+}
+
+.hero p {
+    margin: 10px 0;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    padding: 10px 20px;
+    background: #00ffcc;
+    color: black;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: black;
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+}
+
+/* ===== CONTAINER (Login + Generator) ===== */
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: 120px auto;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.8);
+    box-shadow: 0 0 20px #00ffcc;
+    text-align: center;
+}
+
+/* ===== INPUT ===== */
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+/* ===== RESULT BOX ===== */
+.result-container {
+    display: flex;
+    justify-content: space-between;
+    background: black;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* ===== SETTINGS ===== */
+.setting {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+/* ===== STRENGTH TEXT ===== */
+#strength {
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+/* ===== COPY POPUP ===== */
+.popup {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #00ffcc;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 5px;
+    display: none;
+    font-weight: bold;
+}
+
+/* ===== ABOUT PAGE ===== */
+.about-box {
+    width: 70%;
+    margin: 100px auto;
+    padding: 30px;
+    background: rgba(0,0,0,0.8);
+    box-shadow: 0 0 20px #00ffcc;
+    border-radius: 15px;
+}
+
+/* ===== SIDE GLOW ===== */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, #00ffcc, transparent);
+    opacity: 0.2;
+    z-index: -1;
+}
+
+body::before {
+    left: 0;
+}
+
+body::after {
+    right: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+}

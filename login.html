@@ -1,0 +1,61 @@
+
+
+
+  <!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🔐 SYSTEM LOGIN</h2>
+    <p style="font-size:12px;">
+Demo Login → Username: admin | Password: 1234
+</p>
+
+    <input type="text" id="user" placeholder="Username">
+    <input type="password" id="pass" placeholder="Password">
+
+    <button onclick="login()" class="btn">Access</button>
+
+    <p id="status"></p>
+</div>
+
+<script>
+function login(){
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+    let status = document.getElementById("status");
+
+    status.innerText = "Accessing System...";
+
+    setTimeout(()=>{
+        if(u==="admin" && p==="1234"){
+            typeEffect("Access Granted ✅");
+            setTimeout(()=>window.location="home.html",1500);
+        } else {
+            typeEffect("Access Denied ❌");
+        }
+    },1500);
+}
+
+function typeEffect(text){
+    let i=0;
+    let status = document.getElementById("status");
+    status.innerHTML="";
+
+    function type(){
+        if(i<text.length){
+            status.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type,50);
+        }
+    }
+    type();
+}
+</script>
+
+</body>
+</html>
